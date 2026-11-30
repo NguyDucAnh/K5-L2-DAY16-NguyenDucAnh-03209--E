@@ -2,22 +2,22 @@
   "schema": "day16-codex-v1",
   "group_id": "",
   "track": "E",
-  "status": "draft",
+  "status": "partial",
   "protocol": {
-    "pool": "",
+    "pool": "coco-val2017-share100-v1",
     "evaluation_unit": "annotation",
     "baseline": {
-      "name": "",
+      "name": "Chỉ đổi tên lớp COCO -> lớp đích (giữ bbox gốc xywh)",
       "seed": null
     },
     "proposed": {
-      "name": "",
+      "name": "Ánh xạ 4 trạng thái (converted/review/blocked/ignore) + đổi xywh->xyxy + cắt biên ảnh + crowd thành DontCare",
       "seed": null
     },
-    "split_rule": "",
-    "verification_rule": "",
-    "tolerance_px": 0,
-    "target_guideline": "",
+    "split_rule": "Cả hai cách dùng cùng các nhãn đầu vào của 100 ảnh COCO val2017 (role=pool); chọn ảnh tất định theo src/download_coco.py.",
+    "verification_rule": "Chốt dòng expected cho các ca biên (crowd, box chạm mép, box <4px, truck) trước khi chạy; so khớp status, target_class, ignore và tọa độ trong dung sai; vẽ box chồng lên ảnh để kiểm tra.",
+    "tolerance_px": 1,
+    "target_guideline": "Quy tắc nhãn đích kiểu KITTI 2D Object (Pedestrian, Car, DontCare) bản v1, mô tả trong evidence/mapping.csv và README.",
     "box_coordinates": "xyxy_pixel"
   }
 }

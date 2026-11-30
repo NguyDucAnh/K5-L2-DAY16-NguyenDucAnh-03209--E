@@ -1,0 +1,8 @@
+# Du lieu tai ve (tai lai bang E/src/download_coco.py)
+data/
+*.zip
+*.part
+__pycache__/
+*.pyc
+.DS_Store
+.ipynb_checkpoints/

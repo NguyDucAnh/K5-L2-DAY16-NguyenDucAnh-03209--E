@@ -1,1 +1,10 @@
 source_class,target_class,action,rule,version
+person,Pedestrian,converted,iscrowd=0; doi bbox xywh->xyxy; cat ve bien anh; box <4px chuyen sang review,v1
+car,Car,converted,iscrowd=0; doi bbox xywh->xyxy; cat ve bien anh; box <4px chuyen sang review,v1
+person[iscrowd=1],DontCare,review,Vung dam dong -> vung bo qua (ignore=true); giu toa do; khong tinh la Pedestrian,v1
+car[iscrowd=1],DontCare,review,Vung xe dong -> vung bo qua (ignore=true); giu toa do; khong tinh la Car,v1
+truck,,review,Dich tach Car/Van/Truck; COCO truck gom ca pickup -> can nguoi xem lai,v1
+bus,,blocked,Khong thuoc lop dich (Pedestrian/Car); khong chuyen,v1
+bicycle,,blocked,Cyclist can ghep person+bicycle; ngoai pham vi v1,v1
+motorcycle,,blocked,Khong thuoc lop dich; khong chuyen,v1
+*,,blocked,Cac lop COCO con lai khong co trong quy tac dich; khong chuyen,v1
