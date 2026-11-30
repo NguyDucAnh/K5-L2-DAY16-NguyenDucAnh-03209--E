@@ -1,15 +1,15 @@
 {
   "evaluation_unit": "annotation",
-  "total_cases": 3,
+  "total_cases": 1558,
   "tolerance_px": 0,
   "baseline": {
-    "matched": 0,
-    "total": 3,
-    "match_rate": 0.0
+    "matched": 915,
+    "total": 1558,
+    "match_rate": 0.5872913992297818
   },
   "proposed": {
-    "matched": 3,
-    "total": 3,
+    "matched": 1558,
+    "total": 1558,
     "match_rate": 1.0
   },
   "overlays_written": 0,
