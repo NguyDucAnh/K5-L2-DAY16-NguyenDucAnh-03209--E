@@ -19,7 +19,7 @@
     "bus",
     "car",
     "car[iscrowd=1]",
-    "motorcycle",
+    "motorcycle", 
     "person",
     "person[iscrowd=1]",
     "truck"
