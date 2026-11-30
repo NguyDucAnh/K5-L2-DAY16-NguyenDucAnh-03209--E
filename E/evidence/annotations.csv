@@ -1,1 +1,10 @@
 annotation_id,sample_id,method,source_class,status,target_class,ignore,width,height,x1,y1,x2,y2,reason,case_tag
+ann-demo-01,demo-01.jpg,baseline,pedestrian,review,,false,640,480,10,20,130,200,Không có mapping; cần xem xét,normal
+ann-demo-01,demo-01.jpg,proposed,pedestrian,review,,true,640,480,10,20,130,200,Nhãn chưa rõ hoặc chưa có mapping,ignore-region
+ann-demo-01,demo-01.jpg,expected,pedestrian,review,,true,640,480,10,20,130,200,Kết quả kỳ vọng dùng để đối chiếu,ignore-region
+ann-demo-02,demo-01.jpg,baseline,vehicle,review,,false,640,480,,,,,Không có mapping; cần xem xét,invalid-box
+ann-demo-02,demo-01.jpg,proposed,vehicle,review,,true,640,480,,,,,Nhãn chưa rõ hoặc chưa có mapping,invalid-box
+ann-demo-02,demo-01.jpg,expected,vehicle,review,,true,640,480,,,,,Kết quả kỳ vọng dùng để đối chiếu,invalid-box
+ann-demo-03,demo-01.jpg,baseline,DontCare,review,,false,640,480,0,0,40,40,Không có mapping; cần xem xét,normal
+ann-demo-03,demo-01.jpg,proposed,DontCare,review,,true,640,480,0,0,40,40,Nhãn chưa rõ hoặc chưa có mapping,ignore-region
+ann-demo-03,demo-01.jpg,expected,DontCare,review,,true,640,480,0,0,40,40,Kết quả kỳ vọng dùng để đối chiếu,ignore-region

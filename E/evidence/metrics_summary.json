@@ -1,0 +1,27 @@
+{
+  "evaluation_unit": "annotation",
+  "total_cases": 3,
+  "tolerance_px": 0,
+  "baseline": {
+    "matched": 0,
+    "total": 3,
+    "match_rate": 0.0
+  },
+  "proposed": {
+    "matched": 3,
+    "total": 3,
+    "match_rate": 1.0
+  },
+  "overlays_written": 0,
+  "mapping_classes": [
+    "*",
+    "bicycle",
+    "bus",
+    "car",
+    "car[iscrowd=1]",
+    "motorcycle",
+    "person",
+    "person[iscrowd=1]",
+    "truck"
+  ]
+}
