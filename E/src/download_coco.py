@@ -10,6 +10,7 @@ Cac buoc:
   3. Chon anh co lop person/car, uu tien anh co ca hai lop va co ca bien
      (crowd, box cham mep, box < 4px, lop ngoai tap dich). Sap xep tat dinh.
   4. Tai tung anh, tinh SHA-256, ghi manifest.
+  5. Ghi nhan COCO 2017 rut gon cua 100 anh vao E/coco2017/ (dua len git; anh thi khong).
 """
 import argparse
 import csv
@@ -107,12 +108,29 @@ def main():
     p.add_argument("--n", type=int, default=100)
     p.add_argument("--checked-by", default="NguyenDucAnh")
     p.add_argument("--date", default=datetime.date.today().isoformat())
+    p.add_argument("--subset-out", default="E/coco2017/instances_val2017_subset100.json",
+                   help="Ghi nhan COCO 2017 rut gon (chi cac anh da chon) de dua len git")
     args = p.parse_args()
 
     coco = load_annotations(args.data_dir)
     version = "val2017-instances-v%s" % coco["info"]["version"]
     ids, imgs = score_images(coco)
     ids = ids[: args.n]
+
+    if args.subset_out:
+        keep = set(ids)
+        subset = {
+            "info": coco["info"],
+            "licenses": coco["licenses"],
+            "categories": coco["categories"],
+            "images": [imgs[i] for i in ids],
+            "annotations": [a for a in coco["annotations"] if a["image_id"] in keep],
+        }
+        os.makedirs(os.path.dirname(args.subset_out) or ".", exist_ok=True)
+        with open(args.subset_out, "w", encoding="utf-8") as f:
+            json.dump(subset, f, ensure_ascii=False)
+        print("wrote subset: %d images, %d annotations to %s"
+              % (len(subset["images"]), len(subset["annotations"]), args.subset_out))
 
     img_dir = os.path.join(args.data_dir, "images")
     os.makedirs(img_dir, exist_ok=True)
