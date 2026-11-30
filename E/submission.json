@@ -1,0 +1,23 @@
+{
+  "schema": "day16-codex-v1",
+  "group_id": "",
+  "track": "E",
+  "status": "draft",
+  "protocol": {
+    "pool": "",
+    "evaluation_unit": "annotation",
+    "baseline": {
+      "name": "",
+      "seed": null
+    },
+    "proposed": {
+      "name": "",
+      "seed": null
+    },
+    "split_rule": "",
+    "verification_rule": "",
+    "tolerance_px": 0,
+    "target_guideline": "",
+    "box_coordinates": "xyxy_pixel"
+  }
+}
